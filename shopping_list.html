@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Shopping List</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Styles for clean, professional look and completed items -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Style for completed items: strikethrough and muted text */
+        .completed-name {
+            text-decoration: line-through;
+            color: #6b7280; 
+        }
+        /* Style for the list items */
+        #shopping-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 min-h-screen">
+
+    <!-- Container div to hold all content -->
+    <div class="max-w-xl mx-auto bg-white p-6 sm:p-8 rounded-xl shadow-2xl">
+        <!-- Heading -->
+        <h1 class="text-3xl font-extrabold text-blue-800 mb-6 text-center">
+            Shopping List
+        </h1>
+
+        <!-- Input Form -->
+        <div class="flex gap-2 mb-8">
+            <!-- Input field with id "item-input" -->
+            <input 
+                type="text" 
+                id="item-input" 
+                placeholder="Enter item name..." 
+                class="flex-grow p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-150"
+            >
+            <!-- Button with id "add-btn" -->
+            <button 
+                id="add-btn" 
+                class="bg-blue-600 text-white p-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-150 shadow-md transform hover:scale-[1.02] active:scale-[0.98]"
+            >
+                Add Item
+            </button>
+        </div>
+        
+        <!-- Unordered list with id "shopping-list" -->
+        <ul id="shopping-list" class="mb-6">
+            <!-- Items will be dynamically inserted here -->
+        </ul>
+        
+        <!-- Action Buttons and Statistics -->
+        <div class="flex justify-between items-center flex-wrap gap-4 pt-4 border-t border-gray-200">
+            
+            <!-- Button with id "clear-completed" -->
+            <button 
+                id="clear-completed" 
+                class="text-sm text-red-600 font-medium hover:text-red-800 transition duration-150 p-2 rounded-lg bg-red-50 hover:bg-red-100"
+            >
+                Clear Completed
+            </button>
+
+            <!-- Stats section with id "stats" -->
+            <div id="stats" class="flex gap-4 text-sm font-medium text-gray-600">
+                <!-- Total items count -->
+                <span>Total: <span id="total-count" class="font-bold text-gray-800">0</span></span>
+                <!-- Completed items count -->
+                <span>Done: <span id="completed-count" class="font-bold text-green-600">0</span></span>
+                <!-- Remaining items count -->
+                <span>Remaining: <span id="remaining-count" class="font-bold text-orange-500">0</span></span>
+            </div>
+        </div>
+
+    </div> <!-- End container -->
+
+    <!-- Link the JavaScript file (IMPORTANT: Must be placed before closing </body> tag) -->
+    <script src="shopping_list.js"></script>
+</body>
+</html>
